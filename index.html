@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的動態學習基地 | Study Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 動態流動背景光暈 -->
+    <div class="bg-animation"></div>
+
+    <div class="container">
+        <!-- 頂部導覽列與功能按鈕 -->
+        <header class="navbar">
+            <div class="logo">🚀 Study Hub</div>
+            <nav class="nav-buttons">
+                <button class="tab-btn active" data-target="home">🏠 學習主頁</button>
+                <button class="tab-btn" data-target="timer">⏱️ 專注計時</button>
+                <button class="tab-btn" data-target="notes">📝 任務清單</button>
+            </nav>
+            <button id="theme-btn" class="icon-btn" title="切換深色/淺色模式">🌙</button>
+        </header>
+
+        <!-- 分頁 1：個人學習主頁 -->
+        <main id="home" class="tab-content active">
+            <div class="hero-card">
+                <span class="badge">自學進行式</span>
+                <h1>歡迎來到我的學習空間</h1>
+                <p>這裡記錄我的程式開發歷程、每日學習目標，以及專注練習的時間。</p>
+                <div class="action-buttons">
+                    <button class="primary-btn" onclick="switchTab('timer')">立即開始專注 ➔</button>
+                    <button class="secondary-btn" onclick="switchTab('notes')">查看學習清單</button>
+                </div>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>🌐 網頁前端開發</h3>
+                    <p>HTML5 / CSS3 / JavaScript 動態互動設計</p>
+                    <div class="progress-bar"><div class="progress" style="width: 65%;"></div></div>
+                </div>
+                <div class="skill-card">
+                    <h3>💻 程式邏輯與演算法</h3>
+                    <p>資料結構、基礎語法與問題拆解練習</p>
+                    <div class="progress-bar"><div class="progress" style="width: 50%;"></div></div>
+                </div>
+                <div class="skill-card">
+                    <h3>🛠️ 開發工具與環境</h3>
+                    <p>VS Code、Linux 指令與 Git 版本控制</p>
+                    <div class="progress-bar"><div class="progress" style="width: 75%;"></div></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 分頁 2：25分鐘番茄鐘專注計時器 -->
+        <section id="timer" class="tab-content">
+            <div class="glass-card center-box">
+                <h2>⏱️ 番茄鐘專注計時器</h2>
+                <p class="sub-text">設定 25 分鐘全神貫注，完成一個學習循環</p>
+                <div id="time-display" class="timer-number">25:00</div>
+                <div class="timer-controls">
+                    <button id="start-timer" class="primary-btn">▶ 開始專注</button>
+                    <button id="pause-timer" class="secondary-btn">⏸ 暫停</button>
+                    <button id="reset-timer" class="danger-btn">🔄 重設</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 分頁 3：可自動存檔的學習任務清單 -->
+        <section id="notes" class="tab-content">
+            <div class="glass-card">
+                <h2>📝 每日學習任務（自動存檔）</h2>
+                <p class="sub-text">點擊任務可標記完成，點擊右側垃圾桶可刪除</p>
+                
+                <div class="input-group">
+                    <input type="text" id="task-input" placeholder="輸入今天要學的內容（例如：練習 CSS Flexbox）...">
+                    <button id="add-btn" class="primary-btn">＋ 新增</button>
+                </div>
+
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">全部顯示</button>
+                    <button class="filter-btn" data-filter="pending">進行中</button>
+                    <button class="filter-btn" data-filter="completed">已完成</button>
+                </div>
+
+                <ul id="task-list" class="task-list"></ul>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
